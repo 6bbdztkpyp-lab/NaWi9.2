@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nawi Klasse 9 – Interaktives Lernen</title>
+
+<style>
+:root {
+  --primary: #24577a;
+  --dark: #173c59;
+  --light: #eaf3f9;
+  --background: #f3f6f9;
+  --white: #ffffff;
+  --text: #263442;
+  --green: #e8f5ed;
+  --gold: #fff4d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #173c59, #367ca5);
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.intro {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.navigation button {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  flex: 1 1 160px;
+}
+
+.navigation button:hover,
+.navigation button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.topic {
+  display: none;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+.topic.active {
+  display: block;
+}
+
+h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+.task {
+  border: 1px solid #dce4eb;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.task h3 {
+  margin-top: 0;
+}
+
+.afb {
+  display: inline-block;
+  background: var(--light);
+  color: var(--dark);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.hint-button {
+  background: #e8a93a;
+  color: #382600;
+  margin-top: 10px;
+}
+
+.hint-button:hover {
+  background: #f3c66e;
+}
+
+.hint {
+  display: none;
+  background: var(--gold);
+  border-left: 5px solid #d99a22;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 5px;
+}
+
+.hint.show {
+  display: block;
+}
+
+.hint h4 {
+  margin-top: 0;
+}
+
+.hint li {
+  margin-bottom: 7px;
+}
+
+.reading {
+  background: #f1f5f8;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.task-navigation {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.task-navigation button {
+  background: var(--primary);
+  color: white;
+}
+
+.task-navigation button:hover {
+  background: var(--dark);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #667;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  .topic {
+    padding: 16px;
+  }
+
+  .task-navigation button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🧪 Nawi – Fit für die Arbeit!</h1>
+  <p>Interaktives Übungsangebot für Klasse 9</p>
+</header>
+
+<main class="container">
+
+<section class="intro">
+  <h2>Willkommen!</h2>
+  <p>
+    Hier kannst du dich Schritt für Schritt auf deine
+    Nawi-Arbeit vorbereiten.
+  </p>
+  <p>
+    Wähle ein Thema aus und bearbeite die Aufgaben.
+    Wenn du nicht weiterkommst, kannst du dir eine
+    Hilfe anzeigen lassen.
+  </p>
+  <p>
+    <strong>AFB 1:</strong> Wissen wiedergeben<br>
+    <strong>AFB 2:</strong> Wissen anwenden<br>
+    <strong>AFB 3:</strong> Analysieren, übertragen und begründen
+  </p>
+</section>
+
+<nav class="navigation" aria-label="Themen auswählen">
+  <button class="active" data-topic="pse">1. PSE und Atombau</button>
+  <button data-topic="ionen">2. Ionisierung</button>
+  <button data-topic="reaktionen">3. Reaktionsgleichungen</button>
+  <button data-topic="rechnen">4. Stöchiometrie</button>
+  <button data-topic="infektion">5. Infektionskrankheiten</button>
+</nav>
+
+<!-- THEMA 1 -->
+
+<section class="topic active" id="pse">
+<h2>1. Periodensystem und Atombau</h2>
+<p>Informationen aus dem Periodensystem entnehmen und den Aufbau von Atomen verstehen.</p>
+
+<div class="task">
+<span class="afb">AFB 1 – Wiedergeben</span>
+<h3>Aufgabe 1: Der Atombau</h3>
+<p>
+Ein neutrales Natriumatom hat die Ordnungszahl 11
+und die Massenzahl 23.
+</p>
+<ol type="a">
+<li>Wie viele Protonen, Elektronen und Neutronen besitzt es?</li>
+<li>Erkläre die Begriffe Ordnungszahl und Massenzahl.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Die Ordnungszahl gibt die Anzahl der Protonen an.</li>
+<li>Bei einem neutralen Atom ist die Elektronenzahl genauso groß wie die Protonenzahl.</li>
+<li>Die Massenzahl besteht aus Protonen und Neutronen.</li>
+<li>Berechne: Neutronen = Massenzahl minus Protonen.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 2 – Anwenden</span>
+<h3>Aufgabe 2: Ein unbekanntes Element</h3>
+<p>
+Ein Element besitzt 17 Protonen und 18 Neutronen.
+</p>
+<ol type="a">
+<li>Bestimme die Ordnungszahl.</li>
+<li>Berechne die Massenzahl.</li>
+<li>Wie viele Elektronen besitzt das neutrale Atom?</li>
+<li>Bestimme Hauptgruppe und Periode mithilfe des PSE.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Die Protonenzahl ist die Ordnungszahl.</li>
+<li>Protonen und Neutronen werden addiert.</li>
+<li>Bei einem neutralen Atom gilt: Protonenzahl = Elektronenzahl.</li>
+<li>Suche die Ordnungszahl im Periodensystem. Die Zeile zeigt die Periode, die Spalte die Hauptgruppe.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 3 – Begründen</span>
+<h3>Aufgabe 3: Zwei unterschiedliche Atome?</h3>
+<p>
+Zwei neutrale Atome besitzen gleich viele Protonen,
+aber unterschiedlich viele Neutronen.
+</p>
+<p>
+Ein Schüler behauptet: „Das müssen zwei verschiedene Elemente sein.“
+</p>
+<ol type="a">
+<li>Beurteile die Aussage.</li>
+<li>Erkläre, ob sich die Elektronenverteilung ändern muss.</li>
+<li>Was bedeutet das für die Stellung im PSE?</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Überlege, wodurch ein Element eindeutig bestimmt wird.</li>
+<li>Die Protonenzahl ist entscheidend.</li>
+<li>Bei neutralen Atomen ist auch die Elektronenzahl gleich.</li>
+<li>Atome desselben Elements mit unterschiedlicher Neutronenzahl heißen Isotope.</li>
+<li>Begründe damit, warum die Behauptung nicht stimmt.</li>
+</ol>
+</div>
+</div>
+
+<div class="task-navigation">
+<span></span>
+<button data-next="ionen">Weiter zu Thema 2 →</button>
+</div>
+</section>
+
+<!-- THEMA 2 -->
+
+<section class="topic" id="ionen">
+<h2>2. Ionisierung</h2>
+<p>Elektronenabgabe, Elektronenaufnahme, Ionen und Edelgaskonfiguration verstehen.</p>
+
+<div class="task">
+<span class="afb">AFB 1 – Wiedergeben</span>
+<h3>Aufgabe 4: Fachbegriffe</h3>
+<p>Erkläre folgende Begriffe:</p>
+<ul>
+<li>Elektronenabgabe</li>
+<li>Elektronenaufnahme</li>
+<li>Kation</li>
+<li>Anion</li>
+</ul>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Ein Elektron ist negativ geladen.</li>
+<li>Bei der Abgabe von Elektronen entsteht ein positiv geladenes Ion.</li>
+<li>Dieses Ion heißt Kation.</li>
+<li>Bei der Aufnahme von Elektronen entsteht ein negativ geladenes Ion.</li>
+<li>Dieses Ion heißt Anion.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 2 – Anwenden</span>
+<h3>Aufgabe 5: Magnesium und Sauerstoff</h3>
+<p>
+Ein Magnesiumatom gibt zwei Elektronen ab.
+Ein Sauerstoffatom nimmt zwei Elektronen auf.
+</p>
+<ol type="a">
+<li>Gib die entstehenden Ionen mit Symbol und Ladung an.</li>
+<li>Beschreibe die Veränderung mithilfe des Energiestufen-Modells.</li>
+<li>Erkläre die Edelgaskonfiguration.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Magnesium gibt zwei negative Ladungen ab.</li>
+<li>Sauerstoff nimmt zwei negative Ladungen auf.</li>
+<li>Die Ionen heißen Mg²⁺ und O²⁻.</li>
+<li>Vergleiche die Elektronenverteilungen vor und nach der Reaktion.</li>
+<li>Beide Ionen erreichen eine voll besetzte Außenschale.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 3 – Übertragen</span>
+<h3>Aufgabe 6: Elektronenverteilungen</h3>
+<p>
+Atom X besitzt die Elektronenverteilung 2 | 8 | 2.
+Atom Y besitzt die Verteilung 2 | 8 | 7.
+</p>
+<ol type="a">
+<li>Welches Atom gibt Elektronen ab?</li>
+<li>Welches Atom nimmt Elektronen auf?</li>
+<li>Gib die entstehenden Ionen an.</li>
+<li>Begründe die Veränderungen mithilfe der Edelgaskonfiguration.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Betrachte die äußerste Energiestufe.</li>
+<li>X besitzt zwei Außenelektronen und kann diese abgeben.</li>
+<li>Y besitzt sieben Außenelektronen und kann eines aufnehmen.</li>
+<li>X wird zu X²⁺, Y zu Y⁻.</li>
+<li>Erkläre, wie beide dadurch eine stabile Edelgaskonfiguration erreichen.</li>
+</ol>
+</div>
+</div>
+
+<div class="task-navigation">
+<button data-prev="pse">← Thema 1</button>
+<button data-next="reaktionen">Weiter zu Thema 3 →</button>
+</div>
+</section>
+
+<!-- THEMA 3 -->
+
+<section class="topic" id="reaktionen">
+<h2>3. Reaktionsgleichungen und Verhältnisformeln</h2>
+<p>Metalle und Nichtmetalle reagieren zu Salzen. Du lernst, Verhältnisformeln herzuleiten und Reaktionsgleichungen auszugleichen.</p>
+
+<div class="task">
+<span class="afb">AFB 1 – Wiedergeben</span>
+<h3>Aufgabe 7: Grundwissen</h3>
+<p>Vervollständige die Aussagen:</p>
+<ol type="a">
+<li>Metalle reagieren mit __________ zu __________.</li>
+<li>Ein positiv geladenes Ion heißt __________.</li>
+<li>Ein negativ geladenes Ion heißt __________.</li>
+<li>Eine Verhältnisformel gibt das kleinste ganzzahlige __________ an.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Denke daran</h4>
+<ol>
+<li>Salze entstehen aus Metallen und Nichtmetallen.</li>
+<li>Positiv geladene Ionen heißen Kationen.</li>
+<li>Negativ geladene Ionen heißen Anionen.</li>
+<li>Die Verhältnisformel beschreibt das Zahlenverhältnis der Ionen.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 2 – Anwenden</span>
+<h3>Aufgabe 8: Magnesiumchlorid</h3>
+<p>Magnesium reagiert mit Chlor zu Magnesiumchlorid.</p>
+<ol type="a">
+<li>Bestimme die Ionenladungen.</li>
+<li>Leite die Verhältnisformel her.</li>
+<li>Stelle die ausgeglichene Reaktionsgleichung auf.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Magnesium bildet Mg²⁺.</li>
+<li>Chlor bildet Cl⁻.</li>
+<li>Zum Ladungsausgleich benötigt man zwei Chlorid-Ionen pro Magnesium-Ion.</li>
+<li>Die Verhältnisformel lautet MgCl₂.</li>
+<li>Elementares Chlor ist Cl₂. Die Reaktionsgleichung lautet Mg + Cl₂ → MgCl₂.</li>
+<li>Prüfe, ob auf beiden Seiten gleich viele Atome vorhanden sind.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 3 – Begründen</span>
+<h3>Aufgabe 9: Aluminiumoxid</h3>
+<p>
+Aluminium reagiert mit Sauerstoff zu Aluminiumoxid.
+Ein Schüler schreibt als Verhältnisformel AlO.
+</p>
+<ol type="a">
+<li>Erkläre, warum diese Formel falsch ist.</li>
+<li>Entwickle die richtige Verhältnisformel.</li>
+<li>Stelle die ausgeglichene Reaktionsgleichung auf.</li>
+<li>Begründe, woran du erkennst, dass sie ausgeglichen ist.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Aluminium bildet Al³⁺.</li>
+<li>Sauerstoff bildet O²⁻.</li>
+<li>Der Ladungsausgleich erfolgt mit zwei Aluminium-Ionen und drei Oxid-Ionen.</li>
+<li>Die Verhältnisformel ist Al₂O₃.</li>
+<li>Die ausgeglichene Reaktionsgleichung lautet:
+4 Al + 3 O₂ → 2 Al₂O₃.</li>
+<li>Kontrolliere die Anzahl der Aluminium- und Sauerstoffatome auf beiden Seiten.</li>
+</ol>
+</div>
+</div>
+
+<div class="task-navigation">
+<button data-prev="ionen">← Thema 2</button>
+<button data-next="rechnen">Weiter zu Thema 4 →</button>
+</div>
+</section>
+
+<!-- THEMA 4 -->
+
+<section class="topic" id="rechnen">
+<h2>4. Stöchiometrisches Rechnen</h2>
+<p>Stoffmenge, molare Masse und Stoffmengenberechnungen.</p>
+
+<p><strong>Hilfreiche Formeln:</strong></p>
+<ul>
+<li>n = m / M</li>
+<li>m = n · M</li>
+<li>M = m / n</li>
+</ul>
+
+<div class="task">
+<span class="afb">AFB 1 – Wiedergeben</span>
+<h3>Aufgabe 10: Grundbegriffe</h3>
+<ol type="a">
+<li>Erkläre den Begriff Stoffmenge.</li>
+<li>Erkläre den Begriff molare Masse.</li>
+<li>Nenne Formelzeichen und Einheiten.</li>
+<li>Notiere die Formel zur Berechnung der Stoffmenge.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Merke</h4>
+<ol>
+<li>Stoffmenge: Formelzeichen n, Einheit mol.</li>
+<li>Molare Masse: Formelzeichen M, Einheit g/mol.</li>
+<li>Masse: Formelzeichen m, Einheit g.</li>
+<li>Die Formel lautet n = m / M.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 2 – Anwenden</span>
+<h3>Aufgabe 11: Wasser berechnen</h3>
+<p>
+Berechne die Stoffmenge von 36 g Wasser (H₂O).
+Verwende H = 1 g/mol und O = 16 g/mol.
+</p>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Rechenweg</h4>
+<ol>
+<li>Ein Wassermolekül enthält zwei Wasserstoffatome und ein Sauerstoffatom.</li>
+<li>Berechne die molare Masse: M(H₂O) = 2 · 1 + 16 = 18 g/mol.</li>
+<li>Verwende n = m / M.</li>
+<li>Setze ein: n = 36 g / 18 g/mol.</li>
+<li>Notiere das Ergebnis mit der Einheit mol.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 3 – Problemlösen</span>
+<h3>Aufgabe 12: Kohlenstoffdioxid</h3>
+<p>
+Eine Probe enthält 0,50 mol Kohlenstoffdioxid (CO₂).
+</p>
+<ol type="a">
+<li>Berechne die molare Masse (C = 12 g/mol, O = 16 g/mol).</li>
+<li>Berechne die Masse der Probe.</li>
+<li>Eine zweite Probe enthält die doppelte Stoffmenge. Wie verändert sich ihre Masse? Begründe.</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>CO₂ besteht aus einem Kohlenstoffatom und zwei Sauerstoffatomen.</li>
+<li>Berechne M(CO₂) = 12 + 2 · 16 g/mol.</li>
+<li>Forme die Formel um: m = n · M.</li>
+<li>Setze die Werte ein.</li>
+<li>Bei gleicher molarer Masse führt eine doppelte Stoffmenge zu einer doppelten Masse.</li>
+</ol>
+</div>
+</div>
+
+<div class="task-navigation">
+<button data-prev="reaktionen">← Thema 3</button>
+<button data-next="infektion">Weiter zu Thema 5 →</button>
+</div>
+</section>
+
+<!-- THEMA 5 -->
+
+<section class="topic" id="infektion">
+<h2>5. Infektionskrankheiten</h2>
+<p>Wende die Fachbegriffe Infektion, Inkubationszeit und Symptome auf einen Sachtext an.</p>
+
+<div class="reading">
+<h3>Sachtext: Eine Erkrankung in der Schulklasse</h3>
+<p>
+In einer 9. Klasse nimmt ein Schüler an einem Montag an einer Gruppenarbeit teil.
+Zu diesem Zeitpunkt fühlt er sich gesund. Am Dienstag kommt er erneut zur Schule
+und bemerkt noch nichts Ungewöhnliches. Am Mittwoch bekommt er Halsschmerzen,
+fühlt sich ungewöhnlich müde und entwickelt Fieber. Er bleibt zu Hause und wird
+ärztlich untersucht. Dabei stellt sich heraus, dass er sich mit einem ansteckenden
+Virus angesteckt hat. Die Aufnahme des Krankheitserregers in seinen Körper hatte
+bereits einige Tage zuvor stattgefunden. Zwischen dieser Ansteckung und dem
+Auftreten der ersten Krankheitszeichen lag eine Zeitspanne, in der er noch keine
+Beschwerden bemerkte. In den folgenden Tagen ruht er sich aus und achtet darauf,
+andere Menschen nicht anzustecken.
+</p>
+</div>
+
+<div class="task">
+<span class="afb">AFB 1 – Wiedergeben</span>
+<h3>Aufgabe 13: Fachbegriffe finden</h3>
+<p>
+Finde im Sachtext die Stellen zu:
+</p>
+<ul>
+<li>Infektion</li>
+<li>Inkubationszeit</li>
+<li>Symptome</li>
+</ul>
+<p>Erkläre jeden Begriff in eigenen Worten.</p>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Suche im Text</h4>
+<ol>
+<li>Infektion: Aufnahme des Krankheitserregers in den Körper.</li>
+<li>Inkubationszeit: Zeit zwischen Ansteckung und Auftreten erster Krankheitszeichen.</li>
+<li>Symptome: Halsschmerzen, Müdigkeit und Fieber.</li>
+<li>Formuliere die Definitionen anschließend selbst.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 2 – Anwenden</span>
+<h3>Aufgabe 14: Krankheitsverlauf</h3>
+<p>
+Ordne den Ereignissen die Fachbegriffe zu:
+</p>
+<ul>
+<li>Aufnahme des Virus</li>
+<li>Zeitraum ohne bemerkte Beschwerden</li>
+<li>Halsschmerzen, Fieber und Müdigkeit</li>
+</ul>
+<p>Erkläre den Krankheitsverlauf in der richtigen zeitlichen Reihenfolge.</p>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>Schritt für Schritt</h4>
+<ol>
+<li>Beginne mit der Infektion.</li>
+<li>Danach folgt die Inkubationszeit.</li>
+<li>Anschließend treten Symptome auf.</li>
+<li>Schreibe daraus einen zusammenhängenden Verlaufstext.</li>
+</ol>
+</div>
+</div>
+
+<div class="task">
+<span class="afb">AFB 3 – Beurteilen</span>
+<h3>Aufgabe 15: Gesund oder infiziert?</h3>
+<p>
+Eine Mitschülerin sagt:
+„Am Dienstag war der Schüler gesund, denn er hatte noch keine Symptome.“
+</p>
+<ol type="a">
+<li>Beurteile diese Aussage.</li>
+<li>Erkläre, warum jemand bereits infiziert sein kann, obwohl noch keine Symptome auftreten.</li>
+<li>Welche Bedeutung hat das für den Umgang mit ansteckenden Krankheiten?</li>
+</ol>
+<button class="hint-button">💡 Hilfe anzeigen</button>
+<div class="hint">
+<h4>So entwickelst du deine Antwort</h4>
+<ol>
+<li>Unterscheide zwischen einer Infektion und dem Auftreten von Symptomen.</li>
+<li>Die Ansteckung kann bereits vor den ersten Beschwerden stattgefunden haben.</li>
+<li>Während der Inkubationszeit müssen noch keine Symptome auftreten.</li>
+<li>Das Fehlen von Symptomen beweist daher nicht sicher, dass keine Infektion vorliegt.</li>
+<li>Leite daraus sinnvolle Vorsichtsmaßnahmen ab, zum Beispiel Hygiene und Rücksichtnahme.</li>
+</ol>
+</div>
+</div>
+
+<div class="task-navigation">
+<button data-prev="rechnen">← Thema 4</button>
+<button data-top>Zur Übersicht ↑</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+Nawi Klasse 9 · Interaktives Übungsangebot
+</footer>
+
+<script>
+"use strict";
+
+// Themensteuerung
+const topicButtons = document.querySelectorAll("[data-topic]");
+const topics = document.querySelectorAll(".topic");
+
+function showTopic(id) {
+  topics.forEach(topic => {
+    topic.classList.toggle("active", topic.id === id);
+  });
+
+  topicButtons.forEach(button => {
+    button.classList.toggle("active", button.dataset.topic === id);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+topicButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    showTopic(button.dataset.topic);
+  });
+});
+
+// Aufgabenhilfen öffnen und schließen
+document.querySelectorAll(".hint-button").forEach(button => {
+  button.addEventListener("click", () => {
+    const hint = button.nextElementSibling;
+    hint.classList.toggle("show");
+
+    button.textContent = hint.classList.contains("show")
+      ? "Hilfe ausblenden"
+      : "💡 Hilfe anzeigen";
+  });
+});
+
+// Navigation zwischen Themen
+document.querySelectorAll("[data-next]").forEach(button => {
+  button.addEventListener("click", () => {
+    showTopic(button.dataset.next);
+  });
+});
+
+document.querySelectorAll("[data-prev]").forEach(button => {
+  button.addEventListener("click", () => {
+    showTopic(button.dataset.prev);
+  });
+});
+
+document.querySelector("[data-top]").addEventListener("click", () => {
+  showTopic("pse");
+});
+</script>
+
+</body>
+</html>
